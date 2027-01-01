@@ -1,0 +1,64 @@
+﻿HTML hash route,Role,Tab,Purpose,Integration readiness,Graph relationship (logical; use existing schema),OpenAPI operation or existing plan
+#platform/overview,Platform Admin,Overview,Tenant directory and platform operational status,Ready,Institution directory,listTenants
+#platform/tenants,Platform Admin,Institutions,Provision institution and first administrator,Ready,Root → Directory → Institution,"listTenants, provisionTenant"
+#platform/provision,Platform Admin,Provision institution,"Name, slug, country and first admin credentials",Ready,Institution + initial User + Roles + RoleBinding,provisionTenant
+#platform/catalog,Platform Admin,Global catalog,Review and publish approved cross-tenant content,Later,Approved course version → catalog permission,"Plan 02, 09; no global catalogue API"
+#platform/health,Platform Admin,System health,API health and platform audit,Ready,Platform audit chain (PostgreSQL),"healthCheck, listAuditEvents, verifyAuditChain"
+#platform/audit,Platform Admin,Audit trail,Platform chain only,Ready,Platform audit chain (PostgreSQL),"listAuditEvents, verifyAuditChain"
+#admin/overview,Institution Admin,Overview,"People, courses and institutional readiness",Ready,Institution → Users / Courses,"listUsers, listCourses"
+#admin/organisation,Institution Admin,Organisation,Institution identity and branding preview,Partial,Institution via current identity,getMe; editing branding Plan 08
+#admin/people,Institution Admin,People & roles,Manage institution users and role assignments,Ready,"Institution → Users, Roles, RoleBindings","listUsers, createUser, listRoles, assignRole, removeRole"
+#admin/courses,Institution Admin,Courses,Published courses and course details,Ready,Institution → Courses → CourseVersions,"listCourses, getCourse"
+#admin/campuses,Institution Admin,Campuses & departments,Campus and department organization,Later,Institution → Campus → Department (planned),Plan 08
+#admin/cohorts,Institution Admin,Cohorts & classes,"Map published course, teacher and class",Later,Institution → Cohort → course version / teacher (planned),Plan 08
+#admin/enrolments,Institution Admin,Enrolments & roster,Cohort roster and enrollment mapping,Later,Learner → Enrolment → pinned version; cohort planned,Plan 08; self-enrolment Plan 01
+#admin/devices,Institution Admin,Lab inventory,View assigned learning devices,Later,Institution → Device → Lab assignment (planned),Plan 05
+#admin/reports,Institution Admin,Reports,Institution progress and activity,Later,Scoped enrolment and completions; reports planned,Plan 08; avoid unsupported aggregate
+#admin/calendar,Institution Admin,Calendar,Class schedule and deadlines,Later,Institution → timetable (planned),Plan 08
+#admin/audit,Institution Admin,Audit trail,Tenant-specific ledger,Ready,Institution audit chain (PostgreSQL),"listAuditEvents, verifyAuditChain"
+#creator/overview,Content Author,Overview,Course content and versions,Ready,Institution → Courses → CourseVersions,"listCourses, getCourseDraft"
+#creator/library,Content Author,Course library,Create and edit courses,Ready,Course + draft CourseVersion,"listCourses, createCourse, getCourseDraft"
+#creator/builder,Content Author,Content studio,"Course, modules, lesson text and links",Ready,Course → CourseVersion → Module → Lesson,"getCourseDraft, saveCourseDraft"
+#creator/publish,Content Author,Publish & versions,Publish editable draft; preserve pinned versions,Ready,Course → published CourseVersion,"publishCourse, getCourse"
+#creator/review,Content Author,Content review,Teacher-submitted drafts and creator approval,Later,Course draft → review decision (planned),Plan 02; current author directly publishes
+#creator/questions,Content Author,Question bank,Linked questions and rubrics,Later,CourseVersion → assessment / rubric (planned),Plan 03
+#creator/lab-templates,Content Author,Lab templates,Experiment tied to curriculum outcomes,Later,CourseVersion → lab template (planned),Plan 04
+#creator/ai-studio,Content Author,AI content studio,Optional summaries and question drafting,Later,CourseVersion → draft suggestions → author review,Plan 06; no AI required
+#teacher/overview,Teacher,Overview,Scoped teaching courses and progress,Partial,RoleBinding → Course; enrolment when permitted,"listCourses, getCourse; cohort summary Plan 08"
+#teacher/courses,Teacher,My courses,Read assigned published course content,Ready,RoleBinding scope → Course → CourseVersion,"listCourses, getCourse"
+#teacher/cohorts,Teacher,My cohorts,Cohort dashboard and learner roster,Later,Teacher → Cohort → Learner (planned),Plan 08
+#teacher/content,Teacher,My content,Submit program for creator review,Later,Teacher draft → content review (planned),Plan 02; teacher currently read-only
+#teacher/classes,Teacher,Classes & attendance,Upcoming sessions and attendance,Later,Cohort → class activity (planned),Plan 08
+#teacher/assignments,Teacher,Assignments,Set and evaluate assignments,Later,CourseVersion → Assignment → Submission,Plan 03
+#teacher/labs,Teacher,Projects & labs,Assign device lab and project,Later,CourseVersion → LabSession → Device,"Plan 04, 05"
+#teacher/gradebook,Teacher,Gradebook,Review submissions and finalize evaluation,Later,Submission → Evaluation → RubricVersion,Plan 03
+#teacher/evidence,Teacher,Evidence review,Teacher reviews practical evidence,Later,LabSession → Evidence → Evaluation,"Plan 04, 07"
+#teacher/intervention,Teacher,Learner support,Rule-based support; human decision,Later,Enrolment → completion/skill gap → recommendation,Plan 06
+#teacher/ai-review,Teacher,AI evidence review,Optional evidence organization; no automated grade,Later,Evidence reference → recommendation → teacher decision,Plan 06; optional
+#student/overview,Student,Overview,My learning dashboard,Ready,My Enrolments → pinned versions → completions,getDashboard
+#student/catalog,Student,Course catalogue,Find published courses,Ready,Institution → Courses → published versions,listCourses
+#student/learning,Student,My learning,Resume pinned course and see progress,Ready,User → Enrolment → CourseVersion,getMyEnrolments
+#student/course,Student,Course overview,Read syllabus; enroll or resume,Ready,CourseVersion → Modules → Lessons,"getCourse, enrolInCourse, getEnrolmentOutline"
+#student/lesson,Student,Lesson player,Complete text or link lesson,Ready,Enrolment → Lesson → LessonCompletion,"getLesson, completeLesson, getEnrolmentOutline"
+#student/assessments,Student,Assessments,Practice quiz and assessment results,Later,CourseVersion → Assessment → Attempt (planned),Plan 03
+#student/assignments,Student,Assignments,Submit work and view feedback,Later,Assignment → Submission → Evaluation,Plan 03
+#student/labs,Student,Projects & labs,Book or start experiment,Later,Enrolment → Project → LabSession,Plan 04
+#student/live-lab,Student,Lab session,Demo SaurEdge telemetry and evidence,Later,LabSession → Device/telemetry reference,"Plan 04, 05"
+#student/evidence,Student,Evidence submission,Upload references and submit for review,Later,LabSession → Evidence manifest,Plan 04
+#student/progress,Student,Learning progress,Derived completion percentage,Ready,Enrolment → LessonCompletions / pinned lessons,"getMyEnrolments, getEnrolmentOutline"
+#student/wallet,Student,Skill wallet,Demonstrated skills from approved evidence,Later,Evaluation → SkillAchievement,Plan 07
+#student/passport,Student,Skill Passport,Trace evidence and credential status,Later,Enrolment → Evidence → Evaluation → Credential,Plan 07
+#student/agent,Student,Learning Agent,Course-grounded AI assistance,Later,CourseVersion and own progress → suggestion,Plan 06; optional
+#student/career,Student,Career pathways,Skill gaps and suggested pathways,Later,SkillAchievement → pathway recommendation,Plan 06
+#student/calendar,Student,Calendar,Learning deadlines,Later,Enrolment → activities (planned),Plan 08
+#lab/overview,Lab Admin,Lab overview,Device status and active sessions,Later,Institution → Devices / LabSessions,"Plan 04, 05; no current permission"
+#lab/inventory,Lab Admin,Device inventory,Provision and assign hardware,Later,Device → Lab assignment,Plan 05
+#lab/telemetry,Lab Admin,Telemetry explorer,Read-only lab data and gaps,Later,Device → time-series reference → evidence,Plan 05
+#lab/bridge,Lab Admin,VEERA Bridge & SaurEdge,"Pairing, sync and diagnostics",Later,DeviceIdentity → signed session,Plan 05
+#examiner/review,Examiner,Evidence review,Independent review of frozen evaluation,Later,Finalized Evaluation → Review,Plan 07; no current permission
+#examiner/registry,Examiner,Credential registry,Act separately as authorized issuer,Later,CredentialPolicy → CredentialVersion,Plan 07
+#examiner/verification,Examiner,Public verification preview,"Minimal status only, no grades or evidence",Later,CredentialVersion → public projection,Plan 07
+#mentor/overview,Parent / Mentor,Shared progress,Consent-limited learner progress,Later,Consent → limited view of Enrolment,"Plan 06, 11; no current permission"
+#shared/screens,All,Screen directory,Offline developer navigation,Demo only,None,Do not port
+#shared/signin,All,Sign-in preview,Existing sign-in UI,Ready,Principal/session,"login, getMe, refreshSession, logout"
+#shared/profile,All,Profile,Current caller only,Ready,User/Platform principal,getMe
